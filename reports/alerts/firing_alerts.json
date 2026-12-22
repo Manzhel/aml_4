@@ -1,0 +1,21 @@
+{
+  "alerts": [
+    {
+      "labels": {
+        "alertname": "LowModelF1",
+        "instance": "127.0.0.1:8000",
+        "job": "ml_model",
+        "model": "credit_risk",
+        "positive_class": "bad",
+        "severity": "warning"
+      },
+      "annotations": {
+        "description": "F1=0.567742 на 127.0.0.1:8000. Значение ниже 0.57 не менее 30 секунд; положительный класс — bad.",
+        "summary": "F1 модели кредитного риска ниже 0.57"
+      },
+      "state": "firing",
+      "activeAt": "2026-12-08T07:02:46.190055509Z",
+      "value": "5.67741935483871e-01"
+    }
+  ]
+}

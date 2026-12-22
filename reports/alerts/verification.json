@@ -1,0 +1,52 @@
+{
+  "alert": "LowModelF1",
+  "threshold": 0.57,
+  "for_seconds": 30,
+  "reference_f1": 0.5818181818181818,
+  "age_drift_f1": 0.567741935483871,
+  "scenario_uses_real_drift": true,
+  "temporary_threshold_change": false,
+  "events": [
+    {
+      "observed_at_unix_seconds": 1796713362.84064,
+      "state": "inactive"
+    },
+    {
+      "observed_at_unix_seconds": 1796713362.852864,
+      "state": "inactive"
+    },
+    {
+      "observed_at_unix_seconds": 1796713366.4002671,
+      "state": "pending"
+    },
+    {
+      "observed_at_unix_seconds": 1796713366.404202,
+      "state": "pending"
+    },
+    {
+      "observed_at_unix_seconds": 1796713396.351922,
+      "state": "firing"
+    },
+    {
+      "observed_at_unix_seconds": 1796713398.1150742,
+      "state": "firing"
+    },
+    {
+      "observed_at_unix_seconds": 1796713401.665189,
+      "state": "inactive"
+    }
+  ],
+  "restored_scenario": "reference",
+  "final_rule_state": "inactive",
+  "screenshot": "low_f1_firing.png",
+  "rule_sha256": "8decfbc9b94541407cbe60e66ba37bc6a4e75a321f5aab6d5f57fa4851388d8d",
+  "model_sha256": "c4fe69db867d13cd0fbfd963fdc5b7e1cea63abff076ee04bb9679c1f1c19d13",
+  "checks": {
+    "reference_inactive": true,
+    "pending_observed": true,
+    "firing_after_30_seconds": true,
+    "firing_value_matches_real_f1": true,
+    "reference_recovery": true,
+    "target_up_after_check": true
+  }
+}

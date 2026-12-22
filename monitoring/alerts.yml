@@ -1,0 +1,14 @@
+groups:
+  - name: model_quality
+    interval: 5s
+    rules:
+      - alert: LowModelF1
+        expr: model_f1_score{job="ml_model"} < 0.57
+        for: 30s
+        labels:
+          severity: warning
+          model: credit_risk
+          positive_class: bad
+        annotations:
+          summary: "F1 модели кредитного риска ниже 0.57"
+          description: 'F1={{ printf "%.6f" $value }} на {{ $labels.instance }}. Значение ниже 0.57 не менее 30 секунд; положительный класс — bad.'

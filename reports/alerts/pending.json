@@ -1,0 +1,39 @@
+{
+  "state": "pending",
+  "name": "LowModelF1",
+  "query": "model_f1_score{job=\"ml_model\"} < 0.57",
+  "duration": 30,
+  "keepFiringFor": 0,
+  "labels": {
+    "model": "credit_risk",
+    "positive_class": "bad",
+    "severity": "warning"
+  },
+  "annotations": {
+    "description": "F1={{ printf \"%.6f\" $value }} на {{ $labels.instance }}. Значение ниже 0.57 не менее 30 секунд; положительный класс — bad.",
+    "summary": "F1 модели кредитного риска ниже 0.57"
+  },
+  "alerts": [
+    {
+      "labels": {
+        "alertname": "LowModelF1",
+        "instance": "127.0.0.1:8000",
+        "job": "ml_model",
+        "model": "credit_risk",
+        "positive_class": "bad",
+        "severity": "warning"
+      },
+      "annotations": {
+        "description": "F1=0.567742 на 127.0.0.1:8000. Значение ниже 0.57 не менее 30 секунд; положительный класс — bad.",
+        "summary": "F1 модели кредитного риска ниже 0.57"
+      },
+      "state": "pending",
+      "activeAt": "2026-12-08T07:02:46.190055509Z",
+      "value": "5.67741935483871e-01"
+    }
+  ],
+  "health": "ok",
+  "evaluationTime": 0.0012065,
+  "lastEvaluation": "2026-12-08T12:02:46.279264+05:00",
+  "type": "alerting"
+}

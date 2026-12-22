@@ -1,0 +1,140 @@
+{
+  "original_shape": [
+    1000,
+    21
+  ],
+  "original_dtypes": {
+    "checking_status": "category",
+    "duration": "int64",
+    "credit_history": "category",
+    "purpose": "category",
+    "credit_amount": "int64",
+    "savings_status": "category",
+    "employment": "category",
+    "installment_commitment": "int64",
+    "personal_status": "category",
+    "other_parties": "category",
+    "residence_since": "int64",
+    "property_magnitude": "category",
+    "age": "int64",
+    "other_payment_plans": "category",
+    "housing": "category",
+    "existing_credits": "int64",
+    "job": "category",
+    "num_dependents": "int64",
+    "own_telephone": "category",
+    "foreign_worker": "category",
+    "class": "category"
+  },
+  "missing_by_column": {
+    "checking_status": 0,
+    "duration": 0,
+    "credit_history": 0,
+    "purpose": 0,
+    "credit_amount": 0,
+    "savings_status": 0,
+    "employment": 0,
+    "installment_commitment": 0,
+    "personal_status": 0,
+    "other_parties": 0,
+    "residence_since": 0,
+    "property_magnitude": 0,
+    "age": 0,
+    "other_payment_plans": 0,
+    "housing": 0,
+    "existing_credits": 0,
+    "job": 0,
+    "num_dependents": 0,
+    "own_telephone": 0,
+    "foreign_worker": 0,
+    "class": 0
+  },
+  "duplicate_rows": 0,
+  "personal_status_counts": {
+    "male single": 548,
+    "female div/dep/mar": 310,
+    "male mar/wid": 92,
+    "male div/sep": 50
+  },
+  "age": {
+    "min": 19.0,
+    "max": 75.0,
+    "mean": 35.546
+  },
+  "full": {
+    "rows": 1000,
+    "class_counts": {
+      "good": 700,
+      "bad": 300
+    },
+    "class_proportions": {
+      "good": 0.7,
+      "bad": 0.3
+    },
+    "sex_counts": {
+      "male": 690,
+      "female": 310
+    },
+    "sex_by_class": {
+      "female": {
+        "good": 201,
+        "bad": 109
+      },
+      "male": {
+        "good": 499,
+        "bad": 191
+      }
+    }
+  },
+  "train": {
+    "rows": 700,
+    "class_counts": {
+      "good": 490,
+      "bad": 210
+    },
+    "class_proportions": {
+      "good": 0.7,
+      "bad": 0.3
+    },
+    "sex_counts": {
+      "male": 486,
+      "female": 214
+    },
+    "sex_by_class": {
+      "female": {
+        "good": 138,
+        "bad": 76
+      },
+      "male": {
+        "good": 352,
+        "bad": 134
+      }
+    }
+  },
+  "reference": {
+    "rows": 300,
+    "class_counts": {
+      "good": 210,
+      "bad": 90
+    },
+    "class_proportions": {
+      "good": 0.7,
+      "bad": 0.3
+    },
+    "sex_counts": {
+      "male": 204,
+      "female": 96
+    },
+    "sex_by_class": {
+      "female": {
+        "good": 63,
+        "bad": 33
+      },
+      "male": {
+        "good": 147,
+        "bad": 57
+      }
+    }
+  },
+  "overlapping_row_ids": 0
+}

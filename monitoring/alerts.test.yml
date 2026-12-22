@@ -1,0 +1,43 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 5s
+
+tests:
+  - name: Reference, pending, firing and recovery
+    interval: 5s
+    input_series:
+      - series: 'model_f1_score{job="ml_model",instance="127.0.0.1:8000"}'
+        # 0..10s: normal; 15..55s: low; 60s onward: recovered.
+        values: '0.58x2 0.56x8 0.58x2'
+    alert_rule_test:
+      - eval_time: 10s
+        alertname: LowModelF1
+        exp_alerts: []
+      - eval_time: 40s
+        alertname: LowModelF1
+        exp_alerts: []
+      - eval_time: 45s
+        alertname: LowModelF1
+        exp_alerts:
+          - exp_labels:
+              job: ml_model
+              instance: 127.0.0.1:8000
+              severity: warning
+              model: credit_risk
+              positive_class: bad
+            exp_annotations:
+              summary: "F1 модели кредитного риска ниже 0.57"
+              description: "F1=0.560000 на 127.0.0.1:8000. Значение ниже 0.57 не менее 30 секунд; положительный класс — bad."
+      - eval_time: 60s
+        alertname: LowModelF1
+        exp_alerts: []
+
+  - name: Exact threshold does not fire
+    interval: 5s
+    input_series:
+      - series: 'model_f1_score{job="ml_model",instance="127.0.0.1:8000"}'
+        values: '0.57x8'
+    alert_rule_test:
+      - eval_time: 40s
+        alertname: LowModelF1
+        exp_alerts: []

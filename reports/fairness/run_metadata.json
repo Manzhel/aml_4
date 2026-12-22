@@ -1,0 +1,43 @@
+{
+  "sensitive_attribute": "sex",
+  "groups": [
+    "female",
+    "male"
+  ],
+  "f1_positive_class": "bad",
+  "favorable_class": "good",
+  "selection_rate_good": "Число prediction=good / число строк группы",
+  "tpr_good": "Число class=good и prediction=good / число class=good в группе",
+  "demographic_parity_difference": "max(selection_rate_good) - min(selection_rate_good)",
+  "equal_opportunity_difference_good": "max(tpr_good) - min(tpr_good)",
+  "signed_gap_direction": "female минус male; положительное значение означает больший показатель у female",
+  "rate_units": "Доли 0..1; умножение на 100 переводит разность долей в процентные пункты",
+  "one_case_pp": "Изменение доли в процентных пунктах при изменении одного предсказания, знаменатель фиксирован",
+  "undefined_metrics": "При нулевом знаменателе null в JSON и пустое поле в CSV",
+  "probability_threshold": 0.5,
+  "model_sha256": "c4fe69db867d13cd0fbfd963fdc5b7e1cea63abff076ee04bb9679c1f1c19d13",
+  "input_sha256": {
+    "models/credit_risk.cbm": "c4fe69db867d13cd0fbfd963fdc5b7e1cea63abff076ee04bb9679c1f1c19d13",
+    "models/model_metadata.json": "78bb2aeab9d83641601b5ad41307346f7bf04aaebb95a9166fcbdba71323fc7a",
+    "reports/baseline_metrics.json": "d98bd3edc97d33683c41b853ae4df13c8efae638b86e6a4df7630ddb902b9169",
+    "reports/reference_predictions.parquet": "952b92ff1fd026cdb7078ebc63ad898455924696169e17e5069722f55ce87418",
+    "data/train.parquet": "3ce757aec19ac6de83f7f498c9de637139d6493f6404a8c79faf403bedea0b39",
+    "data/reference.parquet": "ac8b7393812472b3048e19b695e9af90722eba562b91576024ee424bea327240",
+    "data/metadata.json": "83838bafd4d38fd26f2da4dcffe889182f0203e685c63c06eb28032d64e2d0b4",
+    "data/scenarios/scenario_metadata.json": "51b5560b18c9b86da828e52d79a5ac3f1118046f317193eded0cc12d14735122",
+    "reports/scenario_metrics.json": "6be8f1fd4ef3d63c6617d1d9ab85cf357489e61f6a3a2fdb875fb27166285651",
+    "data/scenarios/age_drift.parquet": "f5a07b47283b73ada4a40bd931d5730641aabb4bb612bf8b7ad5845e183101de",
+    "reports/scenarios/age_drift_predictions.parquet": "e69b23347c080fa129ef78193d8e720b501f2029dbb4c09097135371bbebdee7",
+    "data/scenarios/class_balance_drift.parquet": "deb3c964de59f9111f316f272ec3d1e4adaad8710fdce9ca2f38bddd2d71f272",
+    "reports/scenarios/class_balance_drift_predictions.parquet": "ffe631ceb253b14126523564e6e4e7e0df253a8280fc2ce52c140ddb43a5b8f8",
+    "data/scenarios/combined_drift.parquet": "c12c35ee256399c85c19e1956bde7306af1a5f1c59bd39df1ea3f499900b0284",
+    "reports/scenarios/combined_drift_predictions.parquet": "18ae9d5705fd8105ffeba1308f07ceb72a3d175153d67dd42ca5c0caab174eda"
+  },
+  "interpretation": [
+    "Различия описательные; бинарный вердикт о справедливости и порог допустимого разрыва не задаются.",
+    "Группы имеют разный состав и размеры; различия не доказывают причинное влияние пола.",
+    "Сценарии получены из reference и не являются независимыми выборками новых клиентов.",
+    "Отдельный sex не входит в признаки модели, но исходный personal_status содержит информацию о поле.",
+    "Благоприятное решение good — учебная интерпретация предсказания, не запись фактической выдачи кредита."
+  ]
+}

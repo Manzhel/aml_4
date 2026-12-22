@@ -1,0 +1,86 @@
+{
+  "scenarios": [
+    {
+      "scenario": "age_drift",
+      "reference_rows": 300,
+      "current_rows": 300,
+      "drifted_features": [
+        "age"
+      ],
+      "drifted_feature_count": 1,
+      "feature_count": 20,
+      "drifted_feature_share": 0.05,
+      "dataset_drift_detected": false,
+      "age_drift_detected": true,
+      "age_p_value": 3.3247401264281346e-08,
+      "target_drift_detected": false,
+      "target_p_value": 1.0,
+      "prediction_drift_detected": false,
+      "prediction_p_value": 0.3344275316674441,
+      "probability_drift_detected": false,
+      "probability_p_value": 0.9704671760269938,
+      "reference_f1": 0.5818181818181818,
+      "f1": 0.567741935483871,
+      "precision": 0.676923076923077,
+      "recall": 0.4888888888888889,
+      "accuracy": 0.7766666666666666,
+      "f1_delta_from_reference": -0.014076246334310816,
+      "html_report": "age_drift.html"
+    },
+    {
+      "scenario": "class_balance_drift",
+      "reference_rows": 300,
+      "current_rows": 150,
+      "drifted_features": [
+        "checking_status"
+      ],
+      "drifted_feature_count": 1,
+      "feature_count": 20,
+      "drifted_feature_share": 0.05,
+      "dataset_drift_detected": false,
+      "age_drift_detected": false,
+      "age_p_value": 0.5911198288262132,
+      "target_drift_detected": true,
+      "target_p_value": 9.141298829007383e-10,
+      "prediction_drift_detected": true,
+      "prediction_p_value": 0.004299299356799846,
+      "probability_drift_detected": true,
+      "probability_p_value": 0.002886793952764836,
+      "reference_f1": 0.5818181818181818,
+      "f1": 0.6530612244897959,
+      "precision": 0.8421052631578947,
+      "recall": 0.5333333333333333,
+      "accuracy": 0.66,
+      "f1_delta_from_reference": 0.07124304267161408,
+      "html_report": "class_balance_drift.html"
+    },
+    {
+      "scenario": "combined_drift",
+      "reference_rows": 300,
+      "current_rows": 150,
+      "drifted_features": [
+        "checking_status",
+        "age"
+      ],
+      "drifted_feature_count": 2,
+      "feature_count": 20,
+      "drifted_feature_share": 0.1,
+      "dataset_drift_detected": false,
+      "age_drift_detected": true,
+      "age_p_value": 2.3823724249895288e-05,
+      "target_drift_detected": true,
+      "target_p_value": 9.141298829007383e-10,
+      "prediction_drift_detected": false,
+      "prediction_p_value": 0.08617493807845733,
+      "probability_drift_detected": true,
+      "probability_p_value": 0.0073526060801564945,
+      "reference_f1": 0.5818181818181818,
+      "f1": 0.6330935251798561,
+      "precision": 0.8979591836734694,
+      "recall": 0.4888888888888889,
+      "accuracy": 0.66,
+      "f1_delta_from_reference": 0.051275343361674275,
+      "html_report": "combined_drift.html"
+    }
+  ]
+}

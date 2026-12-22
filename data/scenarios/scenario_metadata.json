@@ -1,0 +1,82 @@
+{
+  "random_state": 42,
+  "age_shift_years": 5,
+  "class_drift_rows": 150,
+  "class_drift_bad_share": 0.6,
+  "sampling_with_replacement": false,
+  "sampling_source": "data/reference.parquet",
+  "selection_uses_predictions": false,
+  "source_index": "row_id — идентификатор исходной строки reference",
+  "combined_source": "Те же строки и порядок, что у class_balance_drift, с age +5",
+  "labels": "Истинные метки class сохраняются при переотборе и сдвиге возраста",
+  "interpretation": "Переотбор по class может менять распределения связанных признаков. Выборки зависимы, размер class/combined меньше reference; изменения метрик — описание учебных сценариев, не независимая оценка на новых клиентах.",
+  "model_sha256": "c4fe69db867d13cd0fbfd963fdc5b7e1cea63abff076ee04bb9679c1f1c19d13",
+  "input_sha256": {
+    "models/credit_risk.cbm": "c4fe69db867d13cd0fbfd963fdc5b7e1cea63abff076ee04bb9679c1f1c19d13",
+    "models/model_metadata.json": "78bb2aeab9d83641601b5ad41307346f7bf04aaebb95a9166fcbdba71323fc7a",
+    "reports/baseline_metrics.json": "d98bd3edc97d33683c41b853ae4df13c8efae638b86e6a4df7630ddb902b9169",
+    "reports/reference_predictions.parquet": "952b92ff1fd026cdb7078ebc63ad898455924696169e17e5069722f55ce87418",
+    "data/train.parquet": "3ce757aec19ac6de83f7f498c9de637139d6493f6404a8c79faf403bedea0b39",
+    "data/reference.parquet": "ac8b7393812472b3048e19b695e9af90722eba562b91576024ee424bea327240",
+    "data/metadata.json": "83838bafd4d38fd26f2da4dcffe889182f0203e685c63c06eb28032d64e2d0b4"
+  },
+  "distributions": {
+    "reference": {
+      "rows": 300,
+      "bad_count": 90,
+      "bad_share": 0.3,
+      "mean_age": 35.88,
+      "min_age": 19.0,
+      "max_age": 74.0,
+      "unique_source_rows": 300,
+      "sex_counts": {
+        "male": 204,
+        "female": 96
+      }
+    },
+    "age_drift": {
+      "rows": 300,
+      "bad_count": 90,
+      "bad_share": 0.3,
+      "mean_age": 40.88,
+      "min_age": 24.0,
+      "max_age": 79.0,
+      "unique_source_rows": 300,
+      "sex_counts": {
+        "male": 204,
+        "female": 96
+      }
+    },
+    "class_balance_drift": {
+      "rows": 150,
+      "bad_count": 90,
+      "bad_share": 0.6,
+      "mean_age": 34.67333333333333,
+      "min_age": 19.0,
+      "max_age": 74.0,
+      "unique_source_rows": 150,
+      "sex_counts": {
+        "male": 100,
+        "female": 50
+      }
+    },
+    "combined_drift": {
+      "rows": 150,
+      "bad_count": 90,
+      "bad_share": 0.6,
+      "mean_age": 39.67333333333333,
+      "min_age": 24.0,
+      "max_age": 79.0,
+      "unique_source_rows": 150,
+      "sex_counts": {
+        "male": 100,
+        "female": 50
+      }
+    }
+  },
+  "scenario_files": {
+    "age_drift": "age_drift.parquet",
+    "class_balance_drift": "class_balance_drift.parquet",
+    "combined_drift": "combined_drift.parquet"
+  }
+}

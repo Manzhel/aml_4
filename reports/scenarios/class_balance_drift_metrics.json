@@ -1,0 +1,32 @@
+{
+  "rows": 150,
+  "positive_class": "bad",
+  "f1": 0.6530612244897959,
+  "precision": 0.8421052631578947,
+  "recall": 0.5333333333333333,
+  "accuracy": 0.66,
+  "actual_positive": 90,
+  "predicted_positive": 57,
+  "confusion_matrix": {
+    "labels": [
+      "good",
+      "bad"
+    ],
+    "rows": "true class",
+    "columns": "predicted class",
+    "values": [
+      [
+        51,
+        9
+      ],
+      [
+        42,
+        48
+      ]
+    ]
+  },
+  "scenario": "class_balance_drift",
+  "model_sha256": "c4fe69db867d13cd0fbfd963fdc5b7e1cea63abff076ee04bb9679c1f1c19d13",
+  "probability_threshold": 0.5,
+  "f1_delta_from_reference": 0.07124304267161408
+}

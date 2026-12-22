@@ -1,0 +1,21 @@
+{
+  "state": "inactive",
+  "name": "LowModelF1",
+  "query": "model_f1_score{job=\"ml_model\"} < 0.57",
+  "duration": 30,
+  "keepFiringFor": 0,
+  "labels": {
+    "model": "credit_risk",
+    "positive_class": "bad",
+    "severity": "warning"
+  },
+  "annotations": {
+    "description": "F1={{ printf \"%.6f\" $value }} на {{ $labels.instance }}. Значение ниже 0.57 не менее 30 секунд; положительный класс — bad.",
+    "summary": "F1 модели кредитного риска ниже 0.57"
+  },
+  "alerts": [],
+  "health": "ok",
+  "evaluationTime": 0.001550625,
+  "lastEvaluation": "2026-12-08T12:03:21.279365+05:00",
+  "type": "alerting"
+}

@@ -1,0 +1,13 @@
+# Рекомендуемое окружение: Python 3.11 или 3.12.
+# Версии ограничены диапазонами, чтобы установка работала на macOS и Linux.
+pandas>=2.2,<3
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+catboost>=1.2,<2
+evidently>=0.7.21,<0.8
+prometheus-client>=0.21,<1
+pyarrow>=14,<30
+matplotlib>=3.9,<4
+markdown-it-py>=3,<5
+websocket-client>=1.8,<2
+PyYAML>=6,<7
